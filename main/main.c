@@ -65,9 +65,11 @@ static void uart0_enable_clock_and_release_reset(void)
                             clock | DPORT_UART_CLK_EN | DPORT_UART_MEM_CLK_EN);
 
         const uint32_t reset = DPORT_READ_PERI_REG(UART0_RESET_REG);
-        if ((reset & DPORT_UART_RST) != 0) {
-            DPORT_WRITE_PERI_REG(UART0_RESET_REG, reset & ~DPORT_UART_RST);
-        }
+
+        DPORT_WRITE_PERI_REG(
+            UART0_RESET_REG,
+            reset & ~DPORT_UART_RST
+        );
     }
 }
 
